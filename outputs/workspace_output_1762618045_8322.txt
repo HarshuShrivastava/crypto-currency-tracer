@@ -1,0 +1,1 @@
+CommandError: 'crypto_tracker' conflicts with the name of an existing Python module and cannot be used as a project name. Please try another name.

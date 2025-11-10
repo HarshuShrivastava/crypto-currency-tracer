@@ -1,0 +1,8 @@
+Created Bitcoin
+Created Ethereum
+Created Binance Coin
+Created Solana
+Created Ripple
+
+Total cryptocurrencies created: 5
+Total cryptocurrencies in database: 5

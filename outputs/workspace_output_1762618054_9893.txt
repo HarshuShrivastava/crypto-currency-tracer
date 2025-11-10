@@ -1,0 +1,1 @@
+CommandError: /workspace/manage.py already exists. Overlaying a project into an existing directory won't replace conflicting files.

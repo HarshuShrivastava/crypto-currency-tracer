@@ -1,0 +1,12 @@
+/usr/local/bin/python
+Python 3.11.14
+Migrations for 'core':
+  apps/core/migrations/0001_initial.py
+    - Create model Cryptocurrency
+    - Create model Portfolio
+    - Create model UserPreferences
+    - Create model Transaction
+    - Create model Watchlist
+    - Create model PortfolioHolding
+    - Create model HistoricalPrice
+    - Create model BlockchainWallet

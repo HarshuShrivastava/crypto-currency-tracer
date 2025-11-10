@@ -1,0 +1,4 @@
+Watching for file changes with StatReloader
+Error: That port is already in use.
+bash: -c: line 3: syntax error near unexpected token `newline'
+bash: -c: line 3: `</execute_command>'

@@ -1,0 +1,339 @@
+🔧 Quick Fix for distutils Issue
+========================================
+
+1. Installing/Upgrading setuptools...
+✅ Command succeeded: /usr/local/bin/python -m pip install --upgrade setuptools
+Output: Requirement already satisfied: setuptools in /usr/local/lib/python3.11/site-packages (79.0.1)
+Collecting setuptools
+  Using cached setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Using cached setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+Installing collected packages: setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 79.0.1
+    Uninstalling setuptools-79.0.1:
+      Successfully uninstalled setuptools-79.0.1
+Successfully installed setuptools-80.9.0
+✅ setuptools installed successfully
+
+2. Attempting to install distutils...
+❌ Command failed: /usr/local/bin/python -m pip install distutils
+Error: ERROR: Could not find a version that satisfies the requirement distutils (from versions: none)
+ERROR: No matching distribution found for distutils
+
+[notice] A new release of pip is available: 24.0 -> 25.3
+[notice] To update, run: pip install --upgrade pip
+⚠️  distutils not available (normal for Python 3.12+)
+
+3. Installing alternative packages...
+✅ Command succeeded: /usr/local/bin/python -m pip install wheel
+Output: Requirement already satisfied: wheel in /usr/local/lib/python3.11/site-packages (0.45.1)
+✅ wheel installed
+✅ Command succeeded: /usr/local/bin/python -m pip install build
+Output: Collecting build
+  Downloading build-1.3.0-py3-none-any.whl.metadata (5.6 kB)
+Requirement already satisfied: packaging>=19.1 in /usr/local/lib/python3.11/site-packages (from build) (25.0)
+Collecting pyproject_hooks (from build)
+  Downloading pyproject_hooks-1.2.0-py3-none-any.whl.metadata (1.3 kB)
+Downloading build-1.3.0-py3-none-any.whl (23 kB)
+Downloading pyproject_hooks-1.2.0-py3-none-any.whl (10 kB)
+Installing collected packages: pyproject_hooks, build
+Successfully installed build-1.3.0 pyproject_hooks-1.2.0
+✅ build installed
+✅ Command succeeded: /usr/local/bin/python -m pip install pyproject-hooks
+Output: Requirement already satisfied: pyproject-hooks in /usr/local/lib/python3.11/site-packages (1.2.0)
+✅ pyproject-hooks installed
+
+4. Creating compatible requirements file...
+✅ Created requirements_fixed.txt
+
+5. Installing with fixed requirements...
+✅ Command succeeded: /usr/local/bin/python -m pip install -r requirements_fixed.txt
+Output: Collecting Django==4.2.7 (from -r requirements_fixed.txt (line 1))
+  Downloading Django-4.2.7-py3-none-any.whl.metadata (4.1 kB)
+Collecting djangorestframework==3.14.0 (from -r requirements_fixed.txt (line 2))
+  Downloading djangorestframework-3.14.0-py3-none-any.whl.metadata (10 kB)
+Collecting django-cors-headers==4.3.1 (from -r requirements_fixed.txt (line 3))
+  Downloading django_cors_headers-4.3.1-py3-none-any.whl.metadata (16 kB)
+Collecting requests==2.31.0 (from -r requirements_fixed.txt (line 4))
+  Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting psycopg2-binary==2.9.9 (from -r requirements_fixed.txt (line 5))
+  Downloading psycopg2_binary-2.9.9-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.4 kB)
+Collecting redis==5.0.1 (from -r requirements_fixed.txt (line 6))
+  Downloading redis-5.0.1-py3-none-any.whl.metadata (8.9 kB)
+Collecting web3==6.11.3 (from -r requirements_fixed.txt (line 7))
+  Downloading web3-6.11.3-py3-none-any.whl.metadata (4.9 kB)
+Collecting celery==5.3.4 (from -r requirements_fixed.txt (line 8))
+  Downloading celery-5.3.4-py3-none-any.whl.metadata (21 kB)
+Collecting channels==4.0.0 (from -r requirements_fixed.txt (line 9))
+  Downloading channels-4.0.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting cryptography==41.0.7 (from -r requirements_fixed.txt (line 10))
+  Downloading cryptography-41.0.7-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (5.2 kB)
+Requirement already satisfied: setuptools>=69.0.0 in /usr/local/lib/python3.11/site-packages (from -r requirements_fixed.txt (line 11)) (80.9.0)
+Requirement already satisfied: wheel>=0.41.0 in /usr/local/lib/python3.11/site-packages (from -r requirements_fixed.txt (line 12)) (0.45.1)
+Collecting asgiref<4,>=3.6.0 (from Django==4.2.7->-r requirements_fixed.txt (line 1))
+  Downloading asgiref-3.10.0-py3-none-any.whl.metadata (9.3 kB)
+Collecting sqlparse>=0.3.1 (from Django==4.2.7->-r requirements_fixed.txt (line 1))
+  Downloading sqlparse-0.5.3-py3-none-any.whl.metadata (3.9 kB)
+Collecting pytz (from djangorestframework==3.14.0->-r requirements_fixed.txt (line 2))
+  Downloading pytz-2025.2-py2.py3-none-any.whl.metadata (22 kB)
+Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.11/site-packages (from requests==2.31.0->-r requirements_fixed.txt (line 4)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.11/site-packages (from requests==2.31.0->-r requirements_fixed.txt (line 4)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.11/site-packages (from requests==2.31.0->-r requirements_fixed.txt (line 4)) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.11/site-packages (from requests==2.31.0->-r requirements_fixed.txt (line 4)) (2025.10.5)
+Collecting aiohttp>=3.7.4.post0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading aiohttp-3.13.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.1 kB)
+Collecting eth-abi>=4.0.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_abi-5.2.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting eth-account>=0.8.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_account-0.13.7-py3-none-any.whl.metadata (3.7 kB)
+Collecting eth-hash>=0.5.1 (from eth-hash[pycryptodome]>=0.5.1->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_hash-0.7.1-py3-none-any.whl.metadata (4.2 kB)
+Collecting eth-typing>=3.0.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_typing-5.2.1-py3-none-any.whl.metadata (3.2 kB)
+Collecting eth-utils>=2.1.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_utils-5.3.1-py3-none-any.whl.metadata (5.7 kB)
+Collecting hexbytes<0.4.0,>=0.1.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading hexbytes-0.3.1-py3-none-any.whl.metadata (5.5 kB)
+Collecting jsonschema>=4.0.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting lru-dict<1.3.0,>=1.1.6 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading lru_dict-1.2.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.5 kB)
+Collecting protobuf>=4.21.6 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading protobuf-6.33.0-cp39-abi3-manylinux2014_aarch64.whl.metadata (593 bytes)
+Requirement already satisfied: typing-extensions>=4.0.1 in /usr/local/lib/python3.11/site-packages (from web3==6.11.3->-r requirements_fixed.txt (line 7)) (4.15.0)
+Collecting websockets>=10.0.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading websockets-15.0.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.8 kB)
+Collecting pyunormalize>=15.0.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading pyunormalize-17.0.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting billiard<5.0,>=4.1.0 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading billiard-4.2.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting kombu<6.0,>=5.3.2 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading kombu-5.6.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting vine<6.0,>=5.0.0 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: click<9.0,>=8.1.2 in /usr/local/lib/python3.11/site-packages (from celery==5.3.4->-r requirements_fixed.txt (line 8)) (8.3.0)
+Collecting click-didyoumean>=0.3.0 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting click-repl>=0.2.0 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading click_repl-0.3.0-py3-none-any.whl.metadata (3.6 kB)
+Collecting click-plugins>=1.1.1 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+Collecting tzdata>=2022.7 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting python-dateutil>=2.8.2 (from celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting cffi>=1.12 (from cryptography==41.0.7->-r requirements_fixed.txt (line 10))
+  Downloading cffi-2.0.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.6 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading aiohappyeyeballs-2.6.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading attrs-25.4.0-py3-none-any.whl.metadata (10 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (20 kB)
+Collecting multidict<7.0,>=4.5 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading multidict-6.7.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (5.3 kB)
+Collecting propcache>=0.2.0 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading propcache-0.4.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (13 kB)
+Collecting yarl<2.0,>=1.17.0 (from aiohttp>=3.7.4.post0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading yarl-1.22.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (75 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 75.1/75.1 kB 6.1 MB/s eta 0:00:00
+Collecting pycparser (from cffi>=1.12->cryptography==41.0.7->-r requirements_fixed.txt (line 10))
+  Downloading pycparser-2.23-py3-none-any.whl.metadata (993 bytes)
+Collecting prompt-toolkit>=3.0.36 (from click-repl>=0.2.0->celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading prompt_toolkit-3.0.52-py3-none-any.whl.metadata (6.4 kB)
+Collecting parsimonious<0.11.0,>=0.10.0 (from eth-abi>=4.0.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading parsimonious-0.10.0-py3-none-any.whl.metadata (25 kB)
+Collecting bitarray>=2.4.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading bitarray-3.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (34 kB)
+Collecting eth-keyfile<0.9.0,>=0.7.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_keyfile-0.8.1-py3-none-any.whl.metadata (8.5 kB)
+Collecting eth-keys>=0.4.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_keys-0.7.0-py3-none-any.whl.metadata (13 kB)
+Collecting eth-rlp>=2.1.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_rlp-2.2.0-py3-none-any.whl.metadata (3.3 kB)
+INFO: pip is looking at multiple versions of eth-account to determine which version is compatible with other requirements. This could take a while.
+Collecting eth-account>=0.8.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_account-0.13.6-py3-none-any.whl.metadata (3.7 kB)
+  Downloading eth_account-0.13.5-py3-none-any.whl.metadata (3.8 kB)
+  Downloading eth_account-0.13.4-py3-none-any.whl.metadata (5.3 kB)
+  Downloading eth_account-0.13.3-py3-none-any.whl.metadata (5.3 kB)
+Collecting eth-keyfile>=0.7.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_keyfile-0.9.1-py3-none-any.whl.metadata (11 kB)
+Collecting eth-account>=0.8.0 (from web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_account-0.13.2-py3-none-any.whl.metadata (5.3 kB)
+  Downloading eth_account-0.13.1-py3-none-any.whl.metadata (5.3 kB)
+  Downloading eth_account-0.13.0-py3-none-any.whl.metadata (5.3 kB)
+INFO: pip is still looking at multiple versions of eth-account to determine which version is compatible with other requirements. This could take a while.
+  Downloading eth_account-0.12.4-py3-none-any.whl.metadata (5.1 kB)
+  Downloading eth_account-0.12.3-py3-none-any.whl.metadata (5.1 kB)
+  Downloading eth_account-0.12.2-py3-none-any.whl.metadata (5.1 kB)
+  Downloading eth_account-0.12.1-py3-none-any.whl.metadata (5.1 kB)
+  Downloading eth_account-0.12.0-py3-none-any.whl.metadata (5.1 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading eth_account-0.11.3-py3-none-any.whl.metadata (5.1 kB)
+Collecting rlp>=1.0.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading rlp-4.1.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting ckzg<2,>=0.4.3 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading ckzg-1.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (683 bytes)
+Collecting pycryptodome<4,>=3.6.6 (from eth-hash[pycryptodome]>=0.5.1->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading pycryptodome-3.23.0-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (3.4 kB)
+Collecting cytoolz>=0.10.1 (from eth-utils>=2.1.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading cytoolz-1.1.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (5.2 kB)
+Requirement already satisfied: pydantic<3,>=2.0.0 in /usr/local/lib/python3.11/site-packages (from eth-utils>=2.1.0->web3==6.11.3->-r requirements_fixed.txt (line 7)) (2.6.1)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.0.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=4.0.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.7.1 (from jsonschema>=4.0.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading rpds_py-0.28.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.1 kB)
+Collecting amqp<6.0.0,>=5.1.1 (from kombu<6.0,>=5.3.2->celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading amqp-5.3.1-py3-none-any.whl.metadata (8.9 kB)
+Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from kombu<6.0,>=5.3.2->celery==5.3.4->-r requirements_fixed.txt (line 8)) (25.0)
+Collecting six>=1.5 (from python-dateutil>=2.8.2->celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting toolz>=0.8.0 (from cytoolz>=0.10.1->eth-utils>=2.1.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading toolz-1.1.0-py3-none-any.whl.metadata (5.1 kB)
+Collecting py_ecc>=5.2.0 (from eth-keyfile>=0.7.0->eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading py_ecc-8.0.0-py3-none-any.whl.metadata (3.1 kB)
+INFO: pip is looking at multiple versions of eth-rlp to determine which version is compatible with other requirements. This could take a while.
+Collecting eth-rlp>=0.3.0 (from eth-account>=0.8.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading eth_rlp-2.1.0-py3-none-any.whl.metadata (4.6 kB)
+  Downloading eth_rlp-2.0.0-py3-none-any.whl.metadata (4.6 kB)
+  Downloading eth_rlp-1.0.1-py3-none-any.whl.metadata (4.5 kB)
+Collecting regex>=2022.3.15 (from parsimonious<0.11.0,>=0.10.0->eth-abi>=4.0.0->web3==6.11.3->-r requirements_fixed.txt (line 7))
+  Downloading regex-2025.11.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 kB 24.4 MB/s eta 0:00:00
+Collecting wcwidth (from prompt-toolkit>=3.0.36->click-repl>=0.2.0->celery==5.3.4->-r requirements_fixed.txt (line 8))
+  Downloading wcwidth-0.2.14-py2.py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: annotated-types>=0.4.0 in /usr/local/lib/python3.11/site-packages (from pydantic<3,>=2.0.0->eth-utils>=2.1.0->web3==6.11.3->-r requirements_fixed.txt (line 7)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.16.2 in /usr/local/lib/python3.11/site-packages (from pydantic<3,>=2.0.0->eth-utils>=2.1.0->web3==6.11.3->-r requirements_fixed.txt (line 7)) (2.16.2)
+Downloading Django-4.2.7-py3-none-any.whl (8.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 107.7 MB/s eta 0:00:00
+Downloading djangorestframework-3.14.0-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 184.0 MB/s eta 0:00:00
+Downloading django_cors_headers-4.3.1-py3-none-any.whl (12 kB)
+Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 47.5 MB/s eta 0:00:00
+Downloading psycopg2_binary-2.9.9-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 202.9 MB/s eta 0:00:00
+Downloading redis-5.0.1-py3-none-any.whl (250 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.3/250.3 kB 127.3 MB/s eta 0:00:00
+Downloading web3-6.11.3-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 156.3 MB/s eta 0:00:00
+Downloading celery-5.3.4-py3-none-any.whl (421 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 421.4/421.4 kB 129.5 MB/s eta 0:00:00
+Downloading channels-4.0.0-py3-none-any.whl (28 kB)
+Downloading cryptography-41.0.7-cp37-abi3-manylinux_2_28_aarch64.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 165.6 MB/s eta 0:00:00
+Downloading aiohttp-3.13.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 219.2 MB/s eta 0:00:00
+Downloading asgiref-3.10.0-py3-none-any.whl (24 kB)
+Downloading billiard-4.2.2-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.9/86.9 kB 61.5 MB/s eta 0:00:00
+Downloading cffi-2.0.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (216 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.5/216.5 kB 116.0 MB/s eta 0:00:00
+Downloading click_didyoumean-0.3.1-py3-none-any.whl (3.6 kB)
+Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+Downloading click_repl-0.3.0-py3-none-any.whl (10 kB)
+Downloading eth_abi-5.2.0-py3-none-any.whl (28 kB)
+Downloading eth_account-0.11.3-py3-none-any.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.4/355.4 kB 144.8 MB/s eta 0:00:00
+Downloading eth_hash-0.7.1-py3-none-any.whl (8.0 kB)
+Downloading eth_typing-5.2.1-py3-none-any.whl (19 kB)
+Downloading eth_utils-5.3.1-py3-none-any.whl (102 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 102.5/102.5 kB 70.9 MB/s eta 0:00:00
+Downloading hexbytes-0.3.1-py3-none-any.whl (5.9 kB)
+Downloading jsonschema-4.25.1-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.0/90.0 kB 58.2 MB/s eta 0:00:00
+Downloading kombu-5.6.0-py3-none-any.whl (213 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 213.8/213.8 kB 106.4 MB/s eta 0:00:00
+Downloading vine-5.1.0-py3-none-any.whl (9.6 kB)
+Downloading lru_dict-1.2.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (30 kB)
+Downloading protobuf-6.33.0-cp39-abi3-manylinux2014_aarch64.whl (324 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 324.4/324.4 kB 124.4 MB/s eta 0:00:00
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 114.6 MB/s eta 0:00:00
+Downloading pyunormalize-17.0.0-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.4/51.4 kB 38.0 MB/s eta 0:00:00
+Downloading sqlparse-0.5.3-py3-none-any.whl (44 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.4/44.4 kB 19.8 MB/s eta 0:00:00
+Downloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 347.8/347.8 kB 128.1 MB/s eta 0:00:00
+Downloading websockets-15.0.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (182 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 182.9/182.9 kB 103.4 MB/s eta 0:00:00
+Downloading pytz-2025.2-py2.py3-none-any.whl (509 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 509.2/509.2 kB 136.0 MB/s eta 0:00:00
+Downloading aiohappyeyeballs-2.6.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading amqp-5.3.1-py3-none-any.whl (50 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.9/50.9 kB 38.4 MB/s eta 0:00:00
+Downloading attrs-25.4.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.6/67.6 kB 50.5 MB/s eta 0:00:00
+Downloading bitarray-3.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (330 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 330.9/330.9 kB 122.2 MB/s eta 0:00:00
+Downloading ckzg-1.0.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (132 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.1/132.1 kB 77.9 MB/s eta 0:00:00
+Downloading cytoolz-1.1.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 138.4 MB/s eta 0:00:00
+Downloading eth_keyfile-0.9.1-py3-none-any.whl (9.9 kB)
+Downloading eth_keys-0.7.0-py3-none-any.whl (20 kB)
+Downloading eth_rlp-1.0.1-py3-none-any.whl (4.9 kB)
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (233 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.2/233.2 kB 128.3 MB/s eta 0:00:00
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading multidict-6.7.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (246 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 246.7/246.7 kB 127.6 MB/s eta 0:00:00
+Downloading parsimonious-0.10.0-py3-none-any.whl (48 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.4/48.4 kB 36.2 MB/s eta 0:00:00
+Downloading prompt_toolkit-3.0.52-py3-none-any.whl (391 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 391.4/391.4 kB 156.4 MB/s eta 0:00:00
+Downloading propcache-0.4.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (214 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.9/214.9 kB 120.4 MB/s eta 0:00:00
+Downloading pycryptodome-3.23.0-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 160.7 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rlp-4.1.0-py3-none-any.whl (19 kB)
+Downloading rpds_py-0.28.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (379 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 379.1/379.1 kB 158.1 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading yarl-1.22.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (368 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 368.4/368.4 kB 148.0 MB/s eta 0:00:00
+Downloading pycparser-2.23-py3-none-any.whl (118 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 kB 80.1 MB/s eta 0:00:00
+Downloading py_ecc-8.0.0-py3-none-any.whl (47 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.8/47.8 kB 36.0 MB/s eta 0:00:00
+Downloading regex-2025.11.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (793 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 793.4/793.4 kB 137.1 MB/s eta 0:00:00
+Downloading toolz-1.1.0-py3-none-any.whl (58 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.1/58.1 kB 44.0 MB/s eta 0:00:00
+Downloading wcwidth-0.2.14-py2.py3-none-any.whl (37 kB)
+Installing collected packages: pytz, lru-dict, ckzg, bitarray, websockets, wcwidth, vine, tzdata, toolz, sqlparse, six, rpds-py, requests, regex, redis, pyunormalize, pycryptodome, pycparser, psycopg2-binary, protobuf, propcache, multidict, hexbytes, frozenlist, eth-typing, eth-hash, click-plugins, click-didyoumean, billiard, attrs, asgiref, aiohappyeyeballs, yarl, referencing, python-dateutil, prompt-toolkit, parsimonious, Django, cytoolz, cffi, amqp, aiosignal, kombu, jsonschema-specifications, eth-utils, djangorestframework, django-cors-headers, cryptography, click-repl, channels, aiohttp, rlp, py_ecc, jsonschema, eth-keys, eth-abi, celery, eth-rlp, eth-keyfile, eth-account, web3
+  Attempting uninstall: requests
+    Found existing installation: requests 2.32.5
+    Uninstalling requests-2.32.5:
+      Successfully uninstalled requests-2.32.5
+Successfully installed Django-4.2.7 aiohappyeyeballs-2.6.1 aiohttp-3.13.2 aiosignal-1.4.0 amqp-5.3.1 asgiref-3.10.0 attrs-25.4.0 billiard-4.2.2 bitarray-3.8.0 celery-5.3.4 cffi-2.0.0 channels-4.0.0 ckzg-1.0.2 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.3.0 cryptography-41.0.7 cytoolz-1.1.0 django-cors-headers-4.3.1 djangorestframework-3.14.0 eth-abi-5.2.0 eth-account-0.11.3 eth-hash-0.7.1 eth-keyfile-0.9.1 eth-keys-0.7.0 eth-rlp-1.0.1 eth-typing-5.2.1 eth-utils-5.3.1 frozenlist-1.8.0 hexbytes-0.3.1 jsonschema-4.25.1 jsonschema-specifications-2025.9.1 kombu-5.6.0 lru-dict-1.2.0 multidict-6.7.0 parsimonious-0.10.0 prompt-toolkit-3.0.52 propcache-0.4.1 protobuf-6.33.0 psycopg2-binary-2.9.9 py_ecc-8.0.0 pycparser-2.23 pycryptodome-3.23.0 python-dateutil-2.9.0.post0 pytz-2025.2 pyunormalize-17.0.0 redis-5.0.1 referencing-0.37.0 regex-2025.11.3 requests-2.31.0 rlp-4.1.0 rpds-py-0.28.0 six-1.17.0 sqlparse-0.5.3 toolz-1.1.0 tzdata-2025.2 vine-5.1.0 wcwidth-0.2.14 web3-6.11.3 websockets-15.0.1 yarl-1.22.0
+✅ Dependencies installed successfully!
+
+========================================
+🎯 SOLUTIONS:
+
+Option 1: Use Python 3.9-3.11 (Recommended)
+  - Install Python 3.11 from python.org
+  - Create virtual environment with Python 3.11
+  - Run: python3.11 -m venv env
+  - Activate and install requirements
+
+Option 2: Continue with Python 3.12+
+  - Use requirements_fixed.txt instead of requirements.txt
+  - Most packages should work with setuptools fix
+
+Option 3: Use conda environment
+  - conda create -n crypto_tracker python=3.11
+  - conda activate crypto_tracker
+  - pip install -r requirements_fixed.txt
+
+Option 4: Run the complete fix script
+  python fix_python_setup.py

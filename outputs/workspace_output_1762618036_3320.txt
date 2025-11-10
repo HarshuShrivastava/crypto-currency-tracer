@@ -1,0 +1,4 @@
+Django version: (4, 2, 7, 'final', 0)
+Exit code: 0
+Output: 
+Error: 

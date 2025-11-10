@@ -1,0 +1,202 @@
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Invalid HTTP_HOST header: '8001-16a55fb6-b5b0-4579-9a25-cd9330659fff.sandbox-service.public.prod.myninja.ai'. You may need to add '8001-16a55fb6-b5b0-4579-9a25-cd9330659fff.sandbox-service.public.prod.myninja.ai' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/django/http/request.py", line 150, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '8001-16a55fb6-b5b0-4579-9a25-cd9330659fff.sandbox-service.public.prod.myninja.ai'. You may need to add '8001-16a55fb6-b5b0-4579-9a25-cd9330659fff.sandbox-service.public.prod.myninja.ai' to ALLOWED_HOSTS.
+Bad Request: /
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /favicon.ico/
+Internal Server Error: /api/market-overview/
+Traceback (most recent call last):
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\rest_framework\response.py", line 59, in rendered_content
+    assert renderer, ".accepted_renderer not set on Response"
+           ^^^^^^^^
+AssertionError: .accepted_renderer not set on Response
+Internal Server Error: /api/market-overview/
+Traceback (most recent call last):
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\rest_framework\response.py", line 59, in rendered_content
+    assert renderer, ".accepted_renderer not set on Response"
+           ^^^^^^^^
+AssertionError: .accepted_renderer not set on Response
+Internal Server Error: /api/market-overview/
+Traceback (most recent call last):
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+               ^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\.venv\Lib\site-packages\rest_framework\response.py", line 59, in rendered_content
+    assert renderer, ".accepted_renderer not set on Response"
+           ^^^^^^^^
+AssertionError: .accepted_renderer not set on Response
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\api\views.py changed, reloading.
+Watching for file changes with StatReloader
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\api\views.py changed, reloading.
+Watching for file changes with StatReloader
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\api\urls.py changed, reloading.
+Watching for file changes with StatReloader
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\api\urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /api/
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\crypto_tracker\urls.py changed, reloading.
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\crypto_tracker\urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\core\views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\core\views.py changed, reloading.
+D:\New folder (12)\0295b177-3387-41f5-848e-74c472eb5bd2\apps\core\views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /favicon.ico/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Watching for file changes with StatReloader
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/
+Not Found: /api/market-overview/

@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Crypto Tracker{% endblock %}
+
+{% block extra_css %}
+<style>
+.feature-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid #007bff;
+}
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.crypto-tile {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.crypto-tile:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+.crypto-tile.gain {
+    border-left-color: #28a745;
+}
+.crypto-tile.loss {
+    border-left-color: #dc3545;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="h3 mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>Cryptocurrency Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Feature Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-briefcase me-2"></i>Portfolio Management
+                </h5>
+                <p class="card-text">Create and manage multiple investment portfolios with real-time tracking.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Multiple portfolios</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Real-time value tracking</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Profit & loss analytics</li>
+                </ul>
+                <a href="/admin/core/portfolio/" class="btn btn-primary">Manage Portfolios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-star me-2"></i>Watchlist
+                </h5>
+                <p class="card-text">Track your favorite cryptocurrencies and monitor price movements.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Custom watchlists</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Price alerts</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Historical data</li>
+                </ul>
+                <a href="/admin/core/watchlist/" class="btn btn-primary">Manage Watchlist</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card feature-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-link me-2"></i>Blockchain Integration
+                </h5>
+                <p class="card-text">Connect and monitor blockchain wallets across multiple networks.</p>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>Ethereum wallets</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Balance tracking</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Transaction monitoring</li>
+                </ul>
+                <a href="/admin/core/blockchainwallet/" class="btn btn-primary">Manage Wallets</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Market Overview -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Market Overview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="market-data">
+                    <p class="text-muted">Loading market data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Getting Started -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>Getting Started
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>📊 Step 1: Add Cryptocurrencies</h6>
+                        <p>Start by adding cryptocurrency data to track real-time prices.</p>
+                        
+                        <h6>📈 Step 2: Create Portfolio</h6>
+                        <p>Create your first portfolio to start tracking your investments.</p>
+                        
+                        <h6>🔔 Step 3: Set Alerts</h6>
+                        <p>Configure price alerts to get notified of important movements.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>🔗 Step 4: Connect Wallets</h6>
+                        <p>Add your blockchain wallets to monitor balances and transactions.</p>
+                        
+                        <h6>📱 Step 5: Use the API</h6>
+                        <p>Integrate with our REST API for external applications.</p>
+                        
+                        <h6>⚡ Step 6: Real-time Updates</h6>
+                        <p>Enable WebSocket connections for live price updates.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6>🚀 Quick Links:</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="/admin/" class="btn btn-outline-primary btn-sm me-2 mb-2">
+                                <i class="fas fa-cog me-1"></i>Admin Panel
+                            </a>
+                            <a href="/api/" class="btn btn-outline-info btn-sm me-2 mb-2">
+                                <i class="fas fa-code me-1"></i>API Documentation
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="/admin/core/cryptocurrency/" class="btn btn-outline-success btn-sm me-2 mb-2">
+                                <i class="fas fa-coins me-1"></i>Add Crypto Data
+                            </a>
+                            <a href="/admin/core/portfolio/" class="btn btn-outline-warning btn-sm me-2 mb-2">
+                                <i class="fas fa-briefcase me-1"></i>Create Portfolio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Load market data on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadMarketData();
+    
+    // Refresh market data every 30 seconds
+    setInterval(loadMarketData, 30000);
+});
+
+function loadMarketData() {
+    fetch('/api/market-overview/')
+        .then(response => response.json())
+        .then(data => {
+            displayMarketData(data);
+        })
+        .catch(error => {
+            console.error('Error loading market data:', error);
+            document.getElementById('market-data').innerHTML = 
+                '<p class="text-danger">Error loading market data. Please try again.</p>';
+        });
+}
+
+function displayMarketData(data) {
+    const container = document.getElementById('market-data');
+    
+    if (!data.top_cryptocurrencies || data.top_cryptocurrencies.length === 0) {
+        container.innerHTML = '<p class="text-muted">No cryptocurrency data available. Add some cryptocurrencies in the admin panel.</p>';
+        return;
+    }
+    
+    let html = '<div class="row">';
+    
+    // Display top 6 cryptocurrencies
+    data.top_cryptocurrencies.slice(0, 6).forEach(crypto => {
+        const changeClass = crypto.price_change_percentage_24h > 0 ? 'gain' : 
+                           crypto.price_change_percentage_24h < 0 ? 'loss' : '';
+        const changeIcon = crypto.price_change_percentage_24h > 0 ? 'fa-arrow-up' : 
+                          crypto.price_change_percentage_24h < 0 ? 'fa-arrow-down' : 'fa-minus';
+        
+        html += `
+            <div class="col-md-4 col-lg-2 mb-3">
+                <div class="crypto-tile ${changeClass} p-2 border rounded">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>${crypto.symbol}</strong>
+                            <div class="small text-muted">${crypto.name}</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold">$${formatNumber(crypto.current_price)}</div>
+                            <small class="${crypto.price_change_percentage_24h > 0 ? 'text-success' : 'text-danger'}">
+                                <i class="fas ${changeIcon} fa-xs"></i>
+                                ${crypto.price_change_percentage_24h >= 0 ? '+' : ''}${crypto.price_change_percentage_24h.toFixed(2)}%
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    
+    // Add market summary
+    if (data.total_market_cap && data.total_volume_24h) {
+        html += `
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <small class="text-muted">Total Market Cap: $${formatNumber(data.total_market_cap)}</small>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">24h Volume: $${formatNumber(data.total_volume_24h)}</small>
+                </div>
+            </div>
+        `;
+    }
+    
+    container.innerHTML = html;
+}
+
+function formatNumber(num) {
+    if (num >= 1_000_000_000) {
+        return (num / 1_000_000_000).toFixed(2) + 'B';
+    } else if (num >= 1_000_000) {
+        return (num / 1_000_000).toFixed(2) + 'M';
+    } else if (num >= 1_000) {
+        return (num / 1_000).toFixed(2) + 'K';
+    }
+    return num.toLocaleString();
+}
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
